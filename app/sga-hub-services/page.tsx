@@ -10,6 +10,9 @@ type Service = {
   description: string;
   includes: string[];
   example?: { href: string; label: string };
+  preview?:
+    | { kind: "images"; images: { src: string; alt: string }[] }
+    | { kind: "youtube"; id: string; title: string };
 };
 
 const services: Service[] = [
@@ -59,42 +62,96 @@ const mediaServices: Service[] = [
   {
     title: "Player Profile",
     icon: "individual",
-    description: "A professional athlete profile that presents the player to clubs, colleges and scouts.",
-    includes: ["Bio, position and key data", "Photos and branding", "Season highlights"],
+    description: "A multi-page profile of the athlete for clubs, colleges and scouts.",
+    includes: ["Bio, position and key data", "Career path, honors and characteristics", "Highlights, media and contact"],
+    preview: { kind: "images", images: [{ src: "/services/player-profile-claire-jones.jpg", alt: "Player Profile example — cover page" }] },
   },
   {
     title: "Game Cards",
     icon: "image",
-    description: "Branded graphics for each match: line-up, result and the player's key numbers.",
-    includes: ["Pre-game and post-game cards", "Key stats per match", "Ready for social media"],
+    description: "Matchday graphics with the player, the fixture, date and venue.",
+    includes: ["Single game or tournament schedule", "Club and opponent crests", "Story format for social media"],
+    preview: {
+      kind: "images",
+      images: [
+        { src: "/services/game-card-fc-cincinnati.jpg", alt: "Game card example — tournament schedule" },
+        { src: "/services/game-card-pitt.jpg", alt: "Game card example — single game" },
+      ],
+    },
   },
   {
     title: "Highlights",
     icon: "play",
-    description: "Edited highlight videos of the athlete's best actions, ready to share.",
+    description: "Edited videos of the athlete's best actions in a game or a season.",
     includes: ["Match or season highlights", "SGA editing and branding", "Formats for social and scouting"],
+    preview: { kind: "youtube", id: "08iuW9U0qCU", title: "Camila Fadiga – Season Highlights 2025-2026" },
   },
   {
     title: "Quick Game Recaps",
     icon: "sessions",
-    description: "A short recap of each game: the result, the key moments and the player's contribution.",
+    description: "A short recap after each game: result, key moments and the player's contribution.",
     includes: ["Fast turnaround after the match", "Key moments and numbers", "Short video or carousel format"],
   },
 ];
 
-function ServiceCard({ s }: { s: Service }) {
+function ServiceRow({ s }: { s: Service }) {
   return (
-    <article className="service-card">
-      <span className="feature-icon"><Icon name={s.icon} size={26} /></span>
-      <h2>{s.title}</h2>
-      <p>{s.description}</p>
-      <ul>{s.includes.map((i) => <li key={i}><Icon name="check" size={14} /> {i}</li>)}</ul>
-      {s.example ? (
-        <Link href={s.example.href} className="button-card">{s.example.label} <Icon name="arrow" size={14} /></Link>
-      ) : (
-        <span className="service-soon">Example coming soon</span>
-      )}
-    </article>
+    <details className="svc-item">
+      <summary>
+        <span className="svc-item-icon"><Icon name={s.icon} size={20} /></span>
+        <span className="svc-item-text">
+          <strong>{s.title}</strong>
+          <small>{s.description}</small>
+        </span>
+        <span className="svc-chev"><Icon name="chevron" size={16} /></span>
+      </summary>
+      <div className="svc-item-body">
+        <ul>{s.includes.map((i) => <li key={i}><Icon name="check" size={14} /> {i}</li>)}</ul>
+        {s.preview?.kind === "images" ? (
+          <div className="svc-previews">
+            {s.preview.images.map((img) => (
+              <a key={img.src} href={img.src} target="_blank" rel="noopener" className="svc-preview" title={img.alt}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        ) : s.preview?.kind === "youtube" ? (
+          <div className="svc-video">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${s.preview.id}`}
+              title={s.preview.title}
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              loading="lazy"
+            />
+          </div>
+        ) : null}
+        {s.example ? (
+          <Link href={s.example.href} className="button-card">{s.example.label} <Icon name="arrow" size={14} /></Link>
+        ) : !s.preview ? (
+          <span className="service-soon">Example coming soon</span>
+        ) : null}
+      </div>
+    </details>
+  );
+}
+
+function ServiceGroup({ eyebrow, title, icon, items, open }: { eyebrow: string; title: string; icon: IconName; items: Service[]; open?: boolean }) {
+  return (
+    <details className="svc-group" open={open}>
+      <summary>
+        <span className="feature-icon"><Icon name={icon} size={24} /></span>
+        <span className="svc-group-text">
+          <small className="eyebrow">{eyebrow}</small>
+          <strong>{title}</strong>
+        </span>
+        <span className="svc-count">{items.length}</span>
+        <span className="svc-chev"><Icon name="chevron" size={18} /></span>
+      </summary>
+      <div className="svc-list">
+        {items.map((s) => <ServiceRow key={s.title} s={s} />)}
+      </div>
+    </details>
   );
 }
 
@@ -108,24 +165,22 @@ export default async function SgaHubServicesPage() {
         description={t("page.services.desc", lang)}
         meta={`${services.length + mediaServices.length} ${t("page.services.count", lang)}`}
       />
-      <section className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">{t("page.services.analysisEyebrow", lang)}</p>
-          <h2>{t("page.services.analysisTitle", lang)}</h2>
-        </div>
-        <div className="service-grid">
-          {services.map((s) => <ServiceCard key={s.title} s={s} />)}
-        </div>
-      </section>
-      <section className="section-block">
-        <div className="section-heading">
-          <p className="eyebrow">{t("page.services.mediaEyebrow", lang)}</p>
-          <h2>{t("page.services.mediaTitle", lang)}</h2>
-        </div>
-        <div className="service-grid">
-          {mediaServices.map((s) => <ServiceCard key={s.title} s={s} />)}
-        </div>
-      </section>
+      <div className="svc-groups">
+        <ServiceGroup
+          eyebrow={t("page.services.analysisEyebrow", lang)}
+          title={t("page.services.analysisTitle", lang)}
+          icon="indicators"
+          items={services}
+          open
+        />
+        <ServiceGroup
+          eyebrow={t("page.services.mediaEyebrow", lang)}
+          title={t("page.services.mediaTitle", lang)}
+          icon="image"
+          items={mediaServices}
+          open
+        />
+      </div>
     </div>
   );
 }

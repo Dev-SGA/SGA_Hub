@@ -13,13 +13,13 @@ export type NavItem = {
 export const NAV_ITEMS: NavItem[] = [
   { key: "home", href: "/", icon: "home" },
   { key: "sessions", href: "/sessions", icon: "sessions" },
-  { key: "dashboards", href: "/dashboards", icon: "dashboards", featured: true },
+  { key: "dashboards", href: "/dashboards", icon: "dashboards" },
   { key: "concepts", href: "/general-concepts", icon: "concepts" },
-  { key: "indicators", href: "/player-indicators-references", icon: "indicators", featured: true },
+  { key: "indicators", href: "/player-indicators-references", icon: "indicators" },
   { key: "reports", href: "/report-templates", icon: "folder" },
   { key: "individual", href: "/individual-analysis-references", icon: "individual" },
   { key: "team", href: "/team-analysis-references", icon: "team" },
-  { key: "iq", href: "/tactical-iq-test", icon: "iq", featured: true },
+  { key: "iq", href: "/tactical-iq-test", icon: "iq" },
   { key: "services", href: "/sga-hub-services", icon: "services" },
   { key: "achievements", href: "/sga-player-achievements", icon: "achievements" },
 ];

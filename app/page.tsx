@@ -1,23 +1,18 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { ATHLETE_DASHBOARDS } from "@/lib/dashboards";
-import { NAV_ITEMS, navKey } from "@/lib/navigation";
-import { INDICATOR_POSITIONS, TOTAL_UNIQUE_SUB_INDICATORS } from "@/lib/indicators";
+import { ACHIEVEMENT_PHOTOS } from "@/lib/achievements";
+import { NAV_ITEMS, navKey, type NavKey } from "@/lib/navigation";
 import { t } from "@/lib/i18n";
 import { getLang } from "@/lib/lang-server";
 
 const sections = NAV_ITEMS.filter((item) => item.href !== "/");
-const featured = sections.filter((item) => item.featured);
-const others = sections.filter((item) => !item.featured);
+const FEATURED: NavKey[] = ["reports", "concepts", "indicators"];
+const featured = FEATURED.map((k) => sections.find((item) => item.key === k)!);
+const others = sections.filter((item) => !FEATURED.includes(item.key));
+const fan = ACHIEVEMENT_PHOTOS.slice(0, 5);
 
 export default async function HomePage() {
   const lang = await getLang();
-  const stats = [
-    { value: String(ATHLETE_DASHBOARDS.length), label: t("home.stat.dashboards", lang) },
-    { value: String(INDICATOR_POSITIONS.length), label: t("home.stat.positions", lang) },
-    { value: TOTAL_UNIQUE_SUB_INDICATORS.toLocaleString("en-US"), label: t("home.stat.indicators", lang) },
-    { value: String(sections.length), label: t("home.stat.sections", lang) },
-  ];
   return (
     <div className="home-page">
       <section className="hero-panel">
@@ -26,24 +21,22 @@ export default async function HomePage() {
           <h1>{t("home.title1", lang)}<br />{t("home.title2", lang)}</h1>
           <p className="hero-lede">{t("home.lede", lang)}</p>
           <div className="hero-actions">
-            <Link href="/dashboards" className="button-primary">{t("home.explore", lang)} <Icon name="arrow" size={16} /></Link>
-            <Link href="/tactical-iq-test" className="button-secondary">{t("home.iq", lang)}</Link>
+            <Link href="/sga-hub-services" className="button-primary">{t("nav.services", lang)} <Icon name="arrow" size={16} /></Link>
+            <Link href="/sga-player-achievements" className="button-secondary">{t("nav.achievements", lang)}</Link>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
+          <div className="hero-fan">
+            {fan.map((card, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={card.src} src={card.src} alt="" className="hero-card" style={{ ["--i" as string]: i - (fan.length - 1) / 2 }} />
+            ))}
+          </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/sga-vertical-white.png" alt="" className="hero-logo" />
         </div>
       </section>
 
-      <section className="stats-strip" aria-label="Environment summary">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </section>
 
       <section className="section-block">
         <div className="section-heading">
