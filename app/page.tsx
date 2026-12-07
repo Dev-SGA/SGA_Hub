@@ -22,7 +22,7 @@ export default async function HomePage() {
           <p className="hero-lede">{t("home.lede", lang)}</p>
           <div className="hero-actions">
             <Link href="/sga-hub-services" className="button-primary">{t("nav.services", lang)} <Icon name="arrow" size={16} /></Link>
-            <Link href="/sga-player-achievements" className="button-secondary">{t("nav.achievements", lang)}</Link>
+            <Link href="/sga-player-achievements" className="button-secondary">{t("home.achievementsBtn", lang)}</Link>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">

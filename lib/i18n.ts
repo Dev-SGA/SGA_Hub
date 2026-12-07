@@ -103,6 +103,7 @@ const T = {
   "home.stat.positions": { en: "Positions mapped", pt: "Posições mapeadas", es: "Posiciones mapeadas" },
   "home.stat.indicators": { en: "Sub-indicators in the bank", pt: "Sub-indicadores no banco", es: "Subindicadores en el banco" },
   "home.stat.sections": { en: "Sections", pt: "Seções", es: "Secciones" },
+  "home.achievementsBtn": { en: "Player Achievements", pt: "Conquistas dos Atletas", es: "Logros de los Atletas" },
   "home.highlights": { en: "Highlights", pt: "Destaques", es: "Destacados" },
   "home.start": { en: "Start here", pt: "Comece aqui", es: "Empieza aquí" },
   "home.else": { en: "Everything else", pt: "Todo o resto", es: "Todo lo demás" },
