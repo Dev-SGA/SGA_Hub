@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { useLang } from "@/components/LangProvider";
 import { MediaButton, collectMedia, type MediaIndex } from "@/components/MediaButton";
 import { useLocalStorage } from "@/components/useLocalStorage";
-import { LEVELS, MOMENTS, iqMediaKey, questionsForLevel, type Moment } from "@/lib/tactical";
+import { LEVELS, LEVEL_TR, MOMENTS, MOMENT_TR, POSITION_TR, iqMediaKey, questionsForLevel, type Moment } from "@/lib/tactical";
 
 type HistoryEntry = { level: number; correct: number; total: number; at: string };
 
@@ -42,6 +42,9 @@ export function TacticalStudyGuide({ media }: { media: MediaIndex }) {
     setJustSaved(null);
   };
 
+  const tr = (en: string, map?: { pt: string; es: string }) => (lang === "en" || !map ? en : map[lang]);
+  const mName = (m: Moment) => tr(m, MOMENT_TR[m]?.name);
+  const lvlName = (n: number) => tr(LEVELS.find((l) => l.level === n)!.name, LEVEL_TR[n]?.name);
   const fmt = (iso: string) =>
     new Date(iso).toLocaleString(lang === "pt" ? "pt-BR" : lang === "es" ? "es" : "en-US", { dateStyle: "medium", timeStyle: "short" });
 
@@ -50,22 +53,22 @@ export function TacticalStudyGuide({ media }: { media: MediaIndex }) {
       <div className="ind-tabs" role="tablist" aria-label={t("iq.level")}>
         {LEVELS.map((l) => (
           <button key={l.level} role="tab" aria-selected={l.level === level} className={l.level === level ? "active" : ""} onClick={() => chooseLevel(l.level)}>
-            {t("iq.level")} {l.level} · {l.name}
+            {t("iq.level")} {l.level} · {lvlName(l.level)}
             {doneLevels.has(l.level) ? <Icon name="check" size={14} /> : null}
           </button>
         ))}
       </div>
 
       <p className="ind-count">
-        <strong>{t("iq.level")} {level}</strong> {info.focus}
+        <strong>{t("iq.level")} {level}</strong> {tr(info.focus, LEVEL_TR[level]?.focus)}
       </p>
 
       <section className="tiq-concepts">
         {MOMENTS.map((m) => (
           <button key={m.name} type="button" className={`tiq-concept ${filter === m.name ? "active" : ""}`} onClick={() => setFilter(filter === m.name ? "All" : m.name)}>
-            <h3>{m.name}</h3>
-            <p>{m.summary}</p>
-            <ul>{m.keys.map((k) => <li key={k}>{k}</li>)}</ul>
+            <h3>{mName(m.name)}</h3>
+            <p>{tr(m.summary, MOMENT_TR[m.name].summary)}</p>
+            <ul>{m.keys.map((k, i) => <li key={k}>{tr(k, MOMENT_TR[m.name].keys[i])}</li>)}</ul>
           </button>
         ))}
       </section>
@@ -73,7 +76,7 @@ export function TacticalStudyGuide({ media }: { media: MediaIndex }) {
       <div className="tiq-bar">
         <div className="ind-tabs">
           {(["All", ...MOMENTS.map((m) => m.name)] as const).map((name) => (
-            <button key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name === "All" ? t("iq.all") : name}</button>
+            <button key={name} className={filter === name ? "active" : ""} onClick={() => setFilter(name)}>{name === "All" ? t("iq.all") : mName(name)}</button>
           ))}
         </div>
         <div className="tiq-score">
@@ -100,8 +103,8 @@ export function TacticalStudyGuide({ media }: { media: MediaIndex }) {
           return (
             <article key={q.id} className="tiq-card">
               <header>
-                <span className="status-pill status-ready">{q.moment}</span>
-                <span className="tiq-pos">{q.position}</span>
+                <span className="status-pill status-ready">{mName(q.moment)}</span>
+                <span className="tiq-pos">{tr(q.position, POSITION_TR[q.position])}</span>
               </header>
               <h3>{q.title}</h3>
               <div className="tiq-clip">
@@ -146,7 +149,7 @@ export function TacticalStudyGuide({ media }: { media: MediaIndex }) {
               <tbody>
                 {history.map((h) => (
                   <tr key={h.at}>
-                    <td>{t("iq.level")} {h.level} · {LEVELS.find((l) => l.level === h.level)?.name}</td>
+                    <td>{t("iq.level")} {h.level} · {lvlName(h.level)}</td>
                     <td><strong>{h.correct}/{h.total}</strong> ({Math.round((h.correct / h.total) * 100)}%)</td>
                     <td>{fmt(h.at)}</td>
                   </tr>

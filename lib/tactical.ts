@@ -415,3 +415,53 @@ function arrange(d: Draft): TacticalQuestion {
 export const QUESTIONS: TacticalQuestion[] = DRAFTS.map(arrange);
 export const questionsForLevel = (level: number) => QUESTIONS.filter((q) => q.level === level);
 export const iqMediaKey = (id: string) => `iq/${id}`;
+
+// ── Portuguese / Spanish for the fixed labels (questions themselves are translated after SGA review) ──
+type L3 = { pt: string; es: string };
+export const MOMENT_TR: Record<Moment, { name: L3; summary: L3; keys: L3[] }> = {
+  Defending: {
+    name: { pt: "Defendendo", es: "Defendiendo" },
+    summary: { pt: "Equipe organizada sem a bola.", es: "Equipo organizado sin el balón." },
+    keys: [{ pt: "Proteger o espaço às costas", es: "Proteger el espacio a la espalda" }, { pt: "Ficar compacto entre linhas", es: "Mantenerse compacto entre líneas" }, { pt: "Controlar a distância no 1v1", es: "Controlar la distancia en el 1v1" }],
+  },
+  Pressing: {
+    name: { pt: "Pressionando", es: "Presionando" },
+    summary: { pt: "Ações para recuperar a bola.", es: "Acciones para recuperar el balón." },
+    keys: [{ pt: "Pressionar com um motivo", es: "Presionar con un motivo" }, { pt: "Fechar linhas de passe primeiro", es: "Cerrar líneas de pase primero" }, { pt: "Saltar juntos como bloco", es: "Saltar juntos como bloque" }],
+  },
+  Building: {
+    name: { pt: "Construindo", es: "Construyendo" },
+    summary: { pt: "Saída e progressão com a bola.", es: "Salida y progresión con el balón." },
+    keys: [{ pt: "Encontrar o jogador livre", es: "Encontrar al jugador libre" }, { pt: "Escanear antes de receber", es: "Escanear antes de recibir" }, { pt: "Quebrar linhas com propósito", es: "Romper líneas con propósito" }],
+  },
+  "Final third": {
+    name: { pt: "Último terço", es: "Último tercio" },
+    summary: { pt: "Criar e finalizar chances.", es: "Crear y finalizar ocasiones." },
+    keys: [{ pt: "Criar superioridade numérica", es: "Crear superioridad numérica" }, { pt: "Acertar o tempo das infiltrações", es: "Medir el tiempo de los desmarques" }, { pt: "Escolher a opção certa, não a mais difícil", es: "Elegir la opción correcta, no la más difícil" }],
+  },
+  Transition: {
+    name: { pt: "Transição", es: "Transición" },
+    summary: { pt: "Reação após ganhar ou perder a bola.", es: "Reacción tras ganar o perder el balón." },
+    keys: [{ pt: "Reagir nos primeiros segundos", es: "Reaccionar en los primeros segundos" }, { pt: "Fechar as linhas de passe mais próximas", es: "Cerrar las líneas de pase más cercanas" }, { pt: "Decidir: contrapressão ou recomposição", es: "Decidir: contrapresión o repliegue" }],
+  },
+};
+
+export const LEVEL_TR: Record<number, { name: L3; focus: L3 }> = {
+  1: { name: { pt: "Fundamentos", es: "Fundamentos" }, focus: { pt: "Princípios básicos de cada fase do jogo.", es: "Principios básicos de cada fase del juego." } },
+  2: { name: { pt: "Leitura de jogo", es: "Lectura del juego" }, focus: { pt: "Orientação corporal, escaneamento e percepção espacial.", es: "Orientación corporal, escaneo y percepción espacial." } },
+  3: { name: { pt: "Criando vantagens", es: "Creando ventajas" }, focus: { pt: "Vantagens numéricas, posicionais e de tempo.", es: "Ventajas numéricas, posicionales y de tiempo." } },
+  4: { name: { pt: "Inteligência coletiva", es: "Inteligencia colectiva" }, focus: { pt: "Ações coordenadas com os companheiros em todas as fases.", es: "Acciones coordinadas con los compañeros en todas las fases." } },
+  5: { name: { pt: "Domínio do jogo", es: "Dominio del juego" }, focus: { pt: "Manipular adversários, gerir risco e ritmo.", es: "Manipular rivales, gestionar riesgo y ritmo." } },
+};
+
+export const POSITION_TR: Record<string, L3> = {
+  "Centre-back": { pt: "Zagueiro", es: "Defensa central" },
+  "Full-back": { pt: "Lateral", es: "Lateral" },
+  "Defensive Midfielder": { pt: "Volante", es: "Mediocentro defensivo" },
+  Midfielder: { pt: "Meio-campista", es: "Mediocampista" },
+  "Attacking Midfielder": { pt: "Meia", es: "Mediapunta" },
+  Winger: { pt: "Extremo", es: "Extremo" },
+  Striker: { pt: "Centroavante", es: "Delantero centro" },
+  Goalkeeper: { pt: "Goleiro", es: "Portero" },
+  "Goalkeeper / Centre-back": { pt: "Goleiro / Zagueiro", es: "Portero / Defensa central" },
+};

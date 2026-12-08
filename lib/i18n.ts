@@ -163,9 +163,10 @@ const T = {
   "page.achievements.eyebrow": { en: "Player recognition", pt: "Reconhecimento dos atletas", es: "Reconocimiento de los atletas" },
   "page.achievements.desc": { en: "Athletes who reached a professional or national team.", pt: "Atletas que chegaram a um time profissional ou à seleção.", es: "Atletas que llegaron a un equipo profesional o a la selección." },
   "page.achievements.count": { en: "athletes", pt: "atletas", es: "atletas" },
-  "page.achievements.reached": { en: "Reached", pt: "Chegaram", es: "Llegaron" },
-  "page.achievements.pro": { en: "Professional team", pt: "Time profissional", es: "Equipo profesional" },
-  "page.achievements.national": { en: "National team", pt: "Seleção", es: "Selección" },
+  "page.achievements.reached": { en: "Achievement", pt: "Conquista", es: "Logro" },
+  "page.achievements.national": { en: "National call-ups", pt: "Convocações para seleções", es: "Convocatorias a selecciones" },
+  "page.achievements.academy": { en: "Academy to pro", pt: "Da base ao profissional", es: "De la cantera al profesionalismo" },
+  "page.achievements.college": { en: "College to pro", pt: "Da universidade ao profissional", es: "De la universidad al profesionalismo" },
   "page.achievements.empty": { en: "Athlete photos will appear here.", pt: "As fotos dos atletas aparecerão aqui.", es: "Las fotos de los atletas aparecerán aquí." },
 
   "page.reports.eyebrow": { en: "Deliverables", pt: "Entregáveis", es: "Entregables" },

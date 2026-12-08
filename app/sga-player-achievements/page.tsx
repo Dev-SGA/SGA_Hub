@@ -12,7 +12,7 @@ export default async function SgaPlayerAchievementsPage() {
         eyebrow={t("page.achievements.eyebrow", lang)}
         title={t("label.achievements", lang)}
         description={t("page.achievements.desc", lang)}
-        meta={`${ACHIEVEMENT_PHOTOS.length} ${t("page.achievements.count", lang)}`}
+        meta={`${new Set(ACHIEVEMENT_PHOTOS.map((p) => p.name)).size} ${t("page.achievements.count", lang)}`}
       />
       {LEVELS.map((level) => {
         const photos = ACHIEVEMENT_PHOTOS.filter((p) => p.level === level.key);
@@ -20,13 +20,21 @@ export default async function SgaPlayerAchievementsPage() {
           <section key={level.key} className="section-block ach-section">
             <div className="section-heading">
               <p className="eyebrow">{t("page.achievements.reached", lang)}</p>
-              <h2>{t(level.key === "pro" ? "page.achievements.pro" : "page.achievements.national", lang)}</h2>
+              <h2>{t(`page.achievements.${level.key}`, lang)} ({photos.length})</h2>
             </div>
             {photos.length ? (
               <div className="ach-grid">
                 {photos.map((photo) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={photo.src} src={photo.src} alt={photo.alt} className="ach-photo" loading="lazy" />
+                  <figure key={photo.src} className="ach-card">
+                    <a href={photo.src} target="_blank" rel="noopener">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photo.src} alt={photo.alt} className="ach-photo" loading="lazy" style={photo.focus ? { objectPosition: photo.focus } : undefined} />
+                    </a>
+                    <figcaption>
+                      <strong>{photo.name}</strong>
+                      <small>{photo.caption}</small>
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
             ) : (
