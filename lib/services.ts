@@ -31,30 +31,6 @@ export const ANALYSIS_SERVICES: Service[] = [
     includes: ["Key actions and decisions", "Evidence clips", "Development priorities"],
   },
   {
-    title: "Position Indicator Evaluation",
-    thumb: "/services/preview-indicators.jpg",
-    icon: "indicators",
-    description: "Evaluation of the athlete against the SGA indicator bank for his position.",
-    includes: ["Cognitive and motor reading", "Priority per sub-indicator", "Success rate per action"],
-    example: { href: "/player-indicators-references", label: "See the indicator bank" },
-  },
-  {
-    title: "Tactical IQ Program",
-    thumb: "/services/preview-tactical-iq.jpg",
-    icon: "iq",
-    description: "Study guide with plays and questions to build tactical knowledge outside the pitch.",
-    includes: ["Questions by game moment", "Explained answers", "Progress tracking"],
-    example: { href: "/tactical-iq-test", label: "Try the study guide" },
-  },
-  {
-    title: "Team Analysis",
-    thumb: "/services/preview-team-analysis.jpg",
-    icon: "team",
-    description: "Collective reading of a team: principles, phases of the game and opponent preparation.",
-    includes: ["Phases of the game", "Opponent scouting", "Unit analysis"],
-    example: { href: "/team-analysis-references", label: "See team references" },
-  },
-  {
     title: "Development Plan",
     icon: "achievements",
     description: "A personalized plan that follows the athlete from analysis to training and re-evaluation.",
@@ -63,6 +39,12 @@ export const ANALYSIS_SERVICES: Service[] = [
 ];
 
 export const MEDIA_SERVICES: Service[] = [
+  {
+    title: "NIL / Sponsors",
+    icon: "achievements",
+    description: "Connecting the athlete with brands and sponsors, and managing NIL opportunities.",
+    includes: ["Brand and sponsor outreach", "NIL deal support", "Sponsored content for social media"],
+  },
   {
     title: "Player Profile",
     thumb: "/services/player-profile-claire-jones.jpg",
@@ -95,9 +77,11 @@ export const MEDIA_SERVICES: Service[] = [
   },
   {
     title: "Quick Game Recaps",
+    thumb: "https://i.ytimg.com/vi/OYa_7QQwXUQ/hqdefault.jpg",
     icon: "sessions",
     description: "A short recap after each game: result, key moments and the player's contribution.",
     includes: ["Fast turnaround after the match", "Key moments and numbers", "Short video or carousel format"],
+    preview: { kind: "youtube", id: "OYa_7QQwXUQ", title: "Quick Game Recap example" },
   },
 ];
 

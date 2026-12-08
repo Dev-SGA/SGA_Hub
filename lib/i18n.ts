@@ -31,7 +31,7 @@ const T = {
   "nav.team": { en: "Team Refs", pt: "Refs de Equipe", es: "Refs de Equipo" },
   "nav.iq": { en: "Tactical IQ", pt: "QI Tático", es: "CI Táctico" },
   "nav.services": { en: "Hub Services", pt: "Serviços", es: "Servicios" },
-  "nav.achievements": { en: "Achievements", pt: "Conquistas", es: "Logros" },
+  "nav.achievements": { en: "SGA Achievements", pt: "Conquistas SGA", es: "Logros SGA" },
 
   "label.home": { en: "Home", pt: "Início", es: "Inicio" },
   "label.sessions": { en: "Sessions", pt: "Sessões", es: "Sesiones" },
