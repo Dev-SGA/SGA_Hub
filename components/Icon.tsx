@@ -24,6 +24,14 @@ const PATHS: Record<string, React.ReactNode> = {
   external: <path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   logout: <path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4m5-4 4-4-4-4m4 4H9" />,
   lock: <><rect x="5" y="10.500" width="14" height="9.500" rx="2" /><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500" /></>,
+  grid: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12h16M12 4v16" /></>,
+  compass: <><circle cx="12" cy="12" r="8.500" /><path d="m15.500 8.500-2 5-5 2 2-5 5-2Z" /></>,
+  target: <><circle cx="12" cy="12" r="8.500" /><circle cx="12" cy="12" r="4.500" /><circle cx="12" cy="12" r="1" /></>,
+  zap: <path d="M13 3 5 13.500h6L10 21l8-10.500h-6L13 3Z" />,
+  circle: <><circle cx="12" cy="12" r="8.500" /><circle cx="12" cy="12" r="3" /></>,
+  flag: <path d="M5.500 21V4m0 0h11l-2 4 2 4h-11" />,
+  search: <><circle cx="11" cy="11" r="6.500" /><path d="m16 16 4.500 4.500" /></>,
+  users: <><circle cx="9" cy="8.500" r="3" /><circle cx="17" cy="9.500" r="2.400" /><path d="M3 19c.6-3.200 3-5 6-5s5.400 1.800 6 5M16 14.300c2.600-.3 4.600 1.200 5.200 4.200" /></>,
 };
 
 export type IconName = keyof typeof PATHS;

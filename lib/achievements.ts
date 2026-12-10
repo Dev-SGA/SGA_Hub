@@ -36,7 +36,7 @@ export const ACHIEVEMENT_PHOTOS: AchievementPhoto[] = [
   { src: "/athletes/makenna-dominguez-el-salvador-callup.jpg", level: "national", name: "Makenna Dominguez", caption: "El Salvador · Women's National Team", alt: "Makenna Dominguez — El Salvador WNT call-up" },
   { src: "/athletes/matheus-de-paula-union-debut.jpg", level: "academy", name: "Matheus de Paula", caption: "Philadelphia Union II · MLS NEXT Pro", alt: "Matheus de Paula — professional debut, Philadelphia Union II" },
   { src: "/athletes/nessim-jena-inter-miami-cf-ii.jpg", level: "academy", name: "Nessim Jena", caption: "Inter Miami CF II · MLS NEXT Pro", alt: "Nessim Jena — Inter Miami CF II", focus: "60% 40%" },
-  { src: "/athletes/caleb-simmons-ny-red-bulls-ii-debut.jpg", level: "academy", name: "Caleb Simmons", caption: "NY Red Bulls II · MLS NEXT Pro", alt: "Caleb Simmons — professional debut, New York Red Bulls II" },
+  { src: "/athletes/caleb-simmons-ny-red-bulls-ii-debut.jpg", level: "academy", name: "Caleb Simmons", caption: "NY Red Bulls II · MLS NEXT Pro", alt: "Caleb Simmons — professional debut, New York Red Bulls II", focus: "50% 40%" },
   { src: "/athletes/blake-wilson-st-louis-city-debut.jpg", level: "academy", name: "Blake Wilson", caption: "St. Louis City 2 · MLS NEXT Pro", alt: "Blake Wilson — professional debut, St. Louis City 2" },
   { src: "/athletes/quenzi-huerman-louisville-city.jpg", level: "college", name: "Quenzi Huerman", caption: "Louisville City · USL Championship", alt: "Quenzi Huerman — Louisville City, USL Championship", focus: "50% 25%" },
   { src: "/athletes/elias-khodri-toronto-fc-ii.jpg", level: "college", name: "Elias Khodri", caption: "Toronto FC II · MLS NEXT Pro", alt: "Elias Khodri — Toronto FC II", focus: "50% 40%" },

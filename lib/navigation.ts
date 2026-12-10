@@ -18,7 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
   { key: "indicators", href: "/player-indicators-references", icon: "indicators" },
   { key: "reports", href: "/report-templates", icon: "folder" },
   { key: "individual", href: "/individual-analysis-references", icon: "individual" },
-  { key: "team", href: "/team-analysis-references", icon: "team" },
+  { key: "team", href: "/game-model", icon: "team" },
   { key: "iq", href: "/tactical-iq-test", icon: "iq" },
   { key: "services", href: "/sga-hub-services", icon: "services" },
   { key: "achievements", href: "/sga-player-achievements", icon: "achievements" },
