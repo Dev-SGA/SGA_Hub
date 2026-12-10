@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { useLang } from "@/components/LangProvider";
 import { MediaButton, collectMedia, type MediaIndex } from "@/components/MediaButton";
 import { L, type TKey } from "@/lib/i18n";
-import { INDICATOR_POSITIONS } from "@/lib/indicators";
+import { INDICATOR_POSITIONS, indicatorMediaKey } from "@/lib/indicators";
 import { PLAYER_REFS, prMediaKey, type RefPlayer } from "@/lib/playerRefs";
 
 const SECTIONS: { key: "overview" | "styleOfPlay" | "strengths" | "improve" | "lessons"; t: TKey }[] = [
@@ -68,6 +68,22 @@ export function PlayerReferences({ media }: { media: MediaIndex }) {
               <p className="eyebrow">{t("pr.card")} · {L(position.name, lang)}</p>
               <h2>{sel.name}</h2>
               <div className="gm-tags"><span>{sel.team}</span><span>{styleName(sel.style)}</span></div>
+              {sel.bestAt?.length ? (
+                <div className="pr-best">
+                  <b>{t("pr.bestAt")}</b>
+                  {sel.bestAt.map((b) => {
+                    const ind = position.profiles.flatMap((pf) => pf.moments).find((m) => m.key === b.moment)?.indicators.find((i) => i.key === b.indicator)
+                      ?? position.profiles.flatMap((pf) => pf.moments.flatMap((m) => m.indicators)).find((i) => i.key === b.indicator);
+                    const label = ind ? L(ind.name, lang) : b.indicator;
+                    return (
+                      <div key={b.indicator} className="pr-best-row">
+                        <span><strong>{label}</strong><small>{b.note}</small></span>
+                        <MediaButton title={`${sel.name} · ${label}`} items={collectMedia(media, `${indicatorMediaKey(posKey, b.moment, b.indicator)}/ref/${sel.id}`)} />
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : null}
               <div className="pr-sections">
                 {SECTIONS.map((s) => {
                   const v = sel.card?.[s.key];

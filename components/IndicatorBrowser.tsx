@@ -14,6 +14,7 @@ import {
   indicatorMediaKey,
   type Indicator,
 } from "@/lib/indicators";
+import { refsForIndicator } from "@/lib/playerRefs";
 
 const matches = (ind: Indicator, q: string) => JSON.stringify(ind).toLowerCase().includes(q);
 
@@ -147,6 +148,9 @@ export function IndicatorBrowser({ media }: { media: MediaIndex }) {
                             <h4>{name}</h4>
                             <em>{countItems(mc)}</em>
                           </button>
+                          {refsForIndicator(position.key, sm.key, mc.key).map((r) => (
+                            <span key={r.id} className="ind-ref" title={t("pr.bestAt")}><Icon name="individual" size={12} /> {r.name}</span>
+                          ))}
                           <MediaButton title={name} items={collectMedia(media, indicatorMediaKey(position.key, sm.key, mc.key))} />
                         </header>
 

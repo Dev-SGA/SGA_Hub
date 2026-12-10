@@ -195,6 +195,7 @@ const T = {
   "gm.watch": { en: "Watch videos", pt: "Ver vídeos", es: "Ver videos" },
   "gm.noVideos": { en: "Videos are added once Dropbox is connected.", pt: "Os vídeos entram quando o Dropbox estiver conectado.", es: "Los videos se agregan cuando Dropbox esté conectado." },
   "gm.further": { en: "Further reading", pt: "Leitura complementar", es: "Lectura complementaria" },
+  "pr.bestAt": { en: "Reference for", pt: "Referência em", es: "Referencia en" },
   "pr.all": { en: "All styles", pt: "Todos os estilos", es: "Todos los estilos" },
   "pr.style": { en: "Playing style", pt: "Estilo de jogo", es: "Estilo de juego" },
   "pr.suggested": { en: "Suggested players to start with. We can swap or add more anytime.", pt: "Atletas sugeridos para começar. Podemos trocar ou adicionar mais a qualquer momento.", es: "Jugadores sugeridos para empezar. Podemos cambiar o agregar más en cualquier momento." },

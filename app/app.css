@@ -774,3 +774,9 @@ details[open] > summary > .svc-chev { transform: rotate(90deg); }
 .gc-item b { color: var(--blue-light); }
 .gc-item p { margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--text-2); }
 .gm-item .gm-icon { flex: none; width: 30px; height: 30px; }
+.pr-best { display: flex; flex-direction: column; gap: 0.45rem; }
+.pr-best > b { color: var(--blue-light); font-size: 0.9rem; }
+.pr-best-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(41, 124, 193, 0.12); }
+.pr-best-row span { display: flex; flex-direction: column; }
+.pr-best-row small { color: var(--text-3); font-size: 0.82rem; }
+.ind-ref { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 0.78rem; color: var(--text-2); white-space: nowrap; }

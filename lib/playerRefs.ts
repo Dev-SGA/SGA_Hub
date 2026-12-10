@@ -4,7 +4,9 @@
 // Media key: pr/<position>/<style>/<id>
 
 export type ScoutCard = { overview?: string; styleOfPlay?: string; strengths?: string[]; improve?: string[]; lessons?: string[] };
-export type RefPlayer = { id: string; name: string; team: string; style: string; card?: ScoutCard };
+/** An indicator this player is a reference for (can be outside his own style). */
+export type BestAt = { moment: string; indicator: string; note: string };
+export type RefPlayer = { id: string; name: string; team: string; style: string; bestAt?: BestAt[]; card?: ScoutCard };
 
 export const prMediaKey = (pos: string, p: RefPlayer) => `pr/${pos}/${p.style}/${p.id}`;
 
@@ -14,6 +16,13 @@ export const PLAYER_REFS: Record<string, RefPlayer[]> = {
     { id: "john-stones", name: "John Stones", team: "Manchester City", style: "builder" },
     { id: "virgil-van-dijk", name: "Virgil van Dijk", team: "Liverpool", style: "anticipator" },
     { id: "antonio-rudiger", name: "Antonio Rüdiger", team: "Real Madrid", style: "imposition" },
+    { id: "pau-cubarsi", name: "Pau Cubarsí", team: "Barcelona", style: "builder", bestAt: [
+      { moment: "defending", indicator: "defensive-1v1", note: "Timed challenges" },
+      { moment: "defending", indicator: "defending-the-box-blocks", note: "Blocks" },
+    ] },
+    { id: "eder-militao", name: "Éder Militão", team: "Real Madrid", style: "anticipator", bestAt: [
+      { moment: "defending", indicator: "covers", note: "Recovery speed and wide coverage" },
+    ] },
   ],
   "full-back": [
     { id: "kyle-walker", name: "Kyle Walker", team: "Manchester City", style: "base" },
@@ -38,3 +47,8 @@ export const PLAYER_REFS: Record<string, RefPlayer[]> = {
     { id: "harry-kane", name: "Harry Kane", team: "Bayern Munich", style: "support" },
   ],
 };
+
+/** Reference players tagged as "best at" a given indicator. */
+export function refsForIndicator(position: string, moment: string, indicator: string): RefPlayer[] {
+  return (PLAYER_REFS[position] ?? []).filter((p) => p.bestAt?.some((b) => b.moment === moment && b.indicator === indicator));
+}
